@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Compario — Compare Prices Instantly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      margin: 0;
+      padding: 20px;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+      background: linear-gradient(120deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    .header .subtitle { margin: 10px 0 0; opacity: 0.9; }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .content {
+      padding: 30px;
+    }
+    .row {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .col {
+      flex: 1;
+      min-width: 300px;
+    }
+    .upload-box {
+      background: #f8faff;
+      border: 3px dashed #93c5fd;
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .upload-box:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-5px);
+    }
+    .upload-box label {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 15px;
+    }
+    .upload-box input[type="file"] { margin: 15px auto; padding: 10px; display: block; }
+    .detected-label { font-size: 20px; margin: 8px 0; }
+    .prediction-list { margin: 10px 0; padding-left: 18px; }
+    .section-title { color:#1e40af; border-bottom:2px solid #93c5fd; padding-bottom:10px; }
+    /* file input moved above */
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    .result-box {
+      background: #f0f9ff;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #3b82f6;
+    }
+    .result-box h3 {
+      margin-top: 0;
+      color: #1e40af;
+    }
+    .result-box img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    th {
+      background: #1e40af;
+      color: white;
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 16px;
+      background: #f8faff;
+      border-bottom: 1px solid #e0e7ff;
+    }
+    tr:hover td {
+      background: #dbeafe;
+    }
+    td a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    td a:hover {
+      text-decoration: underline;
+    }
+    .price {
+      font-weight: 800;
+      color: #dc2626;
+      font-size: 18px;
+    }
+    .no-data {
+      color: #64748b;
+      font-style: italic;
+      padding: 20px;
+      text-align: center;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+    @media (max-width: 768px) {
+      .row { flex-direction: column; }
+      .content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Compario — Smart Price Comparison</h1>
+      <p class="subtitle">Upload a product photo and find the best deals instantly!</p>
+    </div>
+
+    <div class="content">
+      <form method="POST" action="{{ url_for('compare') }}" enctype="multipart/form-data">
+        <div class="row">
+          <!-- Upload Section -->
+          <div class="col">
+            <div class="upload-box">
+              <label for="file_input">Select Product Image</label>
+              <input id="file_input" name="file" type="file" accept="image/*" required aria-label="Product image file">
+              <button class="btn" type="submit">Upload & Compare Prices</button>
+            </div>
+          </div>
+
+          <!-- Detection Result -->
+          <div class="col">
+            {% if prediction %}
+              <div class="result-box">
+                <h3>Detected Product</h3>
+                <p class="detected-label"><strong>{{ prediction[0]['label'] }}</strong></p>
+                <small>Confidence scores:</small>
+                <ul class="prediction-list">
+                  {% for p in prediction %}
+                    <li><strong>{{ p.label }}</strong>: {{ "%.1f"|format(p.score * 100) }}%</li>
+                  {% endfor %}
+                </ul>
+                {% if image_path %}
+                  <img src="{{ image_path }}" alt="Uploaded product">
+                {% endif %}
+              </div>
+            {% else %}
+              <div class="no-data">
+                No image scanned yet.<br>Upload a product photo to see AI detection results here.
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </form>
+
+      <!-- Price Results -->
+      <h3 class="section-title">
+        Price Comparison Results
+      </h3>
+
+      {% if products %}
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Shipping</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in products %}
+              <tr>
+                <td><strong>{{ p.store }}</strong></td>
+                <td>{{ p.title }}</td>
+                <td class="price">{{ p.price }}</td>
+                <td>{{ p.shipping }}</td>
+                <td><a href="{{ p.url }}" target="_blank">View Deal</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="no-data">
+          No price results yet.<br>
+          <strong>After uploading an image</strong>, AI will detect the product and show real-time prices from top stores here.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

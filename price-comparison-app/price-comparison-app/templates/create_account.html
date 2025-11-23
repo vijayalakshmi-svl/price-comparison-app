@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Create Account — Compario</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+    .header {
+      background: linear-gradient(120deg, #3b82f6, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header p { opacity: 0.95; font-size: 17px; }
+    .content {
+      padding: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e0e7ff;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+    .pw-checks {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .pw-checks div { color: #64748b; }
+    .pw-checks div.green { color: #16a34a !important; font-weight: 600; }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+    }
+    .note {
+      font-size: 14px;
+      color: #64748b;
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      background: #f8faff;
+      border-radius: 12px;
+      border-left: 4px solid #93c5fd;
+    }
+    .error {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border-left: 4px solid #ef4444;
+    }
+    #pw-error { display: none; margin-top: 12px; }
+    .full-row-center { grid-column: 1 / -1; text-align: center; margin-top: 20px; }
+    .note a { color: #2563eb; }
+    @media (max-width: 600px) {
+      .content { padding: 25px; }
+      .header { padding: 30px 15px; }
+    }
+  </style>
+  <script>
+    function checkStrength() {
+      const pw = document.getElementById('password').value;
+      const checks = [
+        pw.length >= 8,
+        /[A-Z]/.test(pw),
+        /[a-z]/.test(pw),
+        /[0-9]/.test(pw),
+        /[!@#$%^&*]/.test(pw)
+      ];
+      const ids = ['s1','s2','s3','s4','s5'];
+      checks.forEach((ok, i) => {
+        const el = document.getElementById(ids[i]);
+        el.classList.toggle('green', ok);
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Create Your Compario Account</h1>
+      <p>Join thousands saving money with smart price comparison</p>
+    </div>
+
+    <div class="content">
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="error">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('create_account') }}" onsubmit="return validateForm()">
+        <div class="grid">
+
+          <div>
+            <label for="username">Username *</label>
+            <input id="username" name="username" required placeholder="Choose a unique username">
+          </div>
+
+          <div>
+            <label for="fullname">Full Name *</label>
+            <input id="fullname" name="fullname" required placeholder="John Doe">
+          </div>
+
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="13" placeholder="e.g. 25">
+          </div>
+
+          <div>
+            <label for="dob">Date of Birth</label>
+            <input id="dob" name="dob" type="date">
+          </div>
+
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" placeholder="e.g. Hyderabad">
+          </div>
+
+          <div>
+            <label for="state">State</label>
+            <input id="state" name="state" placeholder="e.g. Telangana">
+          </div>
+
+          <div>
+            <label for="pincode">Pincode</label>
+            <input id="pincode" name="pincode" placeholder="e.g. 543211">
+          </div>
+
+          <div>
+            <label for="location">Location (Optional)</label>
+            <input id="location" name="location" placeholder="Area / Street name">
+          </div>
+
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="" disabled selected>Select Gender</option>
+              <option>Prefer not to say</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="password">Password *</label>
+            <input id="password" name="password" type="password" required oninput="checkStrength()" placeholder="Create a strong password">
+            <div class="pw-checks">
+              <div id="s1">• At least 8 characters</div>
+              <div id="s2">• One uppercase letter</div>
+              <div id="s3">• One lowercase letter</div>
+              <div id="s4">• One number</div>
+              <div id="s5">• One special character (!@#$%^&*)</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="confirm_password">Confirm Password *</label>
+            <input id="confirm_password" name="confirm_password" type="password" required placeholder="Type password again">
+            <div id="pw-error" class="error">Passwords do not match.</div>
+          </div>
+
+          <div class="full-row-center">
+            <button class="btn" type="submit">Create Account</button>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="note">
+        This is a demo project — passwords are stored in memory only and never saved permanently.<br>
+        By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

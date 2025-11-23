@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compario — Smart Price Comparison</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(120deg, #3b82f6, #2563eb);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #93c5fd; }
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 32px;
+      font-size: 16px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .menu a:hover {
+      color: #dbeafe;
+    }
+    .menu a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: white;
+      transition: width 0.3s;
+    }
+    .menu a:hover::after { width: 100%; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 120px 20px 100px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #1e40af, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #475569;
+      max-width: 720px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 16px 36px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 16px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-compare {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-compare:hover {
+      background: #1d4ed8;
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.4);
+    }
+    .btn-login {
+      background: white;
+      color: #2563eb;
+      border: 2px solid #93c5fd;
+    }
+    .btn-login:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Features Highlight */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    .feature-card {
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s;
+    }
+    .feature-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+    .feature-card h3 {
+      font-size: 22px;
+      color: #1e40af;
+      margin: 20px 0 12px;
+    }
+    .feature-card p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1e293b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 100px;
+      font-size: 15px;
+    }
+    .footer a { color: #93c5fd; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      .hero p { font-size: 18px; }
+      .navbar { padding: 16px 20px; flex-direction: column; gap: 16px; }
+      .menu a { margin: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Compa<span>rio</span></div>
+    <div class="menu">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('compare') }}">Compare</a>
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('create_account') }}">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Find the Best Price in Seconds</h1>
+    <p>Just upload a product photo — our AI instantly detects it and compares prices across top online stores. Save money, every time.</p>
+    
+    <div class="btn-group">
+      <a href="{{ url_for('compare') }}" class="btn btn-compare">Start Comparing Now</a>
+      <a href="{{ url_for('login') }}" class="btn btn-login">Login to Dashboard</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-card">
+      <h3>AI Product Detection</h3>
+      <p>Upload any product image — our smart AI identifies it instantly with high accuracy.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Real-Time Price Comparison</h3>
+      <p>Get the latest prices from Amazon, Flipkart, Myntra, and more — all in one place.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Save Time & Money</h3>
+      <p>No more browsing multiple tabs. Find the lowest price with just one click.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 <strong>Compario</strong> — AI-Powered Price Comparison Tool<br>
+    Made with love for smart shoppers
+  </footer>
+
+</body>
+</html>

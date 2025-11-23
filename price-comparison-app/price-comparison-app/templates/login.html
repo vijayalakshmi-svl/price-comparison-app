@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login — Compario</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+    }
+    .header {
+      background: linear-gradient(120deg, #3b82f6, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 50px 30px;
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .header p {
+      opacity: 0.95;
+      font-size: 17px;
+    }
+    .form-area {
+      padding: 40px;
+    }
+    label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #e0e7ff;
+      border-radius: 14px;
+      font-size: 16px;
+      transition: all 0.3s;
+      background: #f8faff;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: white;
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15);
+    }
+    .btn {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.4);
+    }
+    .links {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 15px;
+      color: #64748b;
+    }
+    .links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .links a:hover {
+      text-decoration: underline;
+    }
+    .error {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border-left: 5px solid #ef4444;
+      font-size: 15px;
+    }
+    @media (max-width: 480px) {
+      .header { padding: 40px 20px; }
+      .form-area { padding: 30px 25px; }
+      .header h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>Welcome Back!</h1>
+      <p>Log in to your Compario account</p>
+    </div>
+
+    <div class="form-area">
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="error">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required placeholder="Enter your username" autofocus>
+
+        <!-- <label for="password" style="margin-top:20px;">Password</label> -->
+        <input id="password" name="password" type="password" required placeholder="Enter your password">
+
+        <button class="btn" type="submit">Login to Dashboard</button>
+      </form>
+
+      <div class="links">
+        Don't have an account? <a href="{{ url_for('create_account') }}">Create one →</a><br><br>
+        <a href="{{ url_for('home') }}">← Back to Home</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

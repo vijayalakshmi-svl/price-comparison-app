@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Compario</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e293b;
+    }
+    .container {
+      text-align: center;
+      background: white;
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      max-width: 500px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    h1 {
+      font-size: 120px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #3b82f6, #1d4ed8);
+      -webkit-background-clip: text;
+      background-clip: border-box;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    h2 {
+      font-size: 32px;
+      color: #1e40af;
+      margin-bottom: 16px;
+    }
+    p {
+      font-size: 18px;
+      color: #64748b;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 17px;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+    }
+    .fun {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 90px; }
+      .container { padding: 40px 20px; margin: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>404</h1>
+    <h2>Oops! Page Not Found</h2>
+    <p>The page you're looking for seems to have wandered off into the digital wilderness.</p>
+    
+    <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+    
+    <div class="fun">
+      Maybe the product you're looking for is on sale somewhere else?
+    </div>
+  </div>
+
+</body>
+</html>
